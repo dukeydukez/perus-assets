@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>Perus — Why Collective?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0F172A;
+    --magenta: #D4006A;
+    --blue: #3B82F6;
+    --lavender: #C4B5FD;
+    --indigo: #1E1B4B;
+    --off-white: #F8F7FF;
+    --mid-gray: #6B7280;
+    --light-gray: #94A3B8;
+  }
+  body {
+    width: 1080px; height: 1350px; overflow: hidden;
+    font-family: 'Inter', sans-serif; background: var(--navy); position: relative;
+  }
+  .bg-gradient {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(212, 0, 106, 0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 90% 10%, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
+  }
+  .grain {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/20svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 128px 128px; pointer-events: none; z-index: 1;
+  }
+  .accent-line-top {
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--magenta), var(--blue), transparent 80%);
+    z-index: 10;
+  }
+  .content {
+    position: relative; z-index: 5; width: 100%; height: 100%;
+    display: flex; flex-direction: column; padding: 64px 80px 56px;
+  }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .brand-mark { display: flex; align-items: center; gap: 14px; }
+  .chain-icon { width: 52px; height: 52px; }
+  .chain-icon img { width: 100%; height: 100%; object-fit: contain; }
+  .brand-name { font-weight: 600; font-size: 20px; color: var(--off-white); }
+  .series-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--blue); padding: 8px 16px; border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 100px;
+  }
+  .divider {
+    width: 100%; height: 1px; margin-bottom: 48px;
+    background: linear-gradient(90deg, rgba(148, 163, 184, 0.15), rgba(148, 163, 184, 0.03));
+  }
+  .main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--magenta); margin-bottom: 28px; display: flex; align-items: center; gap: 16px;
+  }
+  .eyebrow::before { content: ''; display: block; width: 32px; height: 2px; background: var(--magenta); }
+  .headline {
+    font-family: 'DM Serif Display', serif; font-size: 60px; font-weight: 400;
+    line-height: 1.0; color: var(--off-white); margin-bottom: 44px;
+  }
+  .headline em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--magenta), var(--blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  /* Comparison */
+  .comparison { display: flex; flex-direction: column; gap: 16px; margin-bottom: 44px; }
+
+  .compare-row {
+    display: flex;
+    gap: 16px;
+  }
+
+  .compare-card {
+    flex: 1;
+    padding: 28px 24px;
+    border-radius: 12px;
+    background: rgba(148, 163, 184, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.08);
+  }
+
+  .compare-card.highlight {
+    background: rgba(212, 0, 106, 0.06);
+    border-color: rgba(212, 0, 106, 0.2);
+  }
+
+  .compare-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .compare-label.old { color: var(--mid-gray); }
+  .compare-label.new { color: var(--magenta); }
+
+  .compare-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .compare-item:last-child { margin-bottom: 0; }
+
+  .compare-icon {
+    font-size: 14px;
+    width: 24px;
+    min-width: 24px;
+    text-align: center;
+  }
+  .compare-icon.x { color: var(--mid-gray); }
+  .compare-icon.check { color: var(--magenta); }
+
+  .compare-text { color: var(--light-gray); font-weight: 300; }
+  .highlight .compare-text { color: var(--off-white); font-weight: 400; }
+
+  .pull-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--off-white);
+    padding-left: 24px;
+    border-left: 3px solid var(--magenta);
+  }
+
+  .bottom-bar {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    padding-top: 40px; border-top: 1px solid rgba(148, 163, 184, 0.08);
+  }
+  .tagline { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid-gray); }
+  .page-num { font-size: 13px; font-weight: 600; color: var(--mid-gray); }
+  .page-num span { color: var(--off-white); }
+</style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="grain"></div>
+  <div class="accent-line-top"></div>
+  <div class="content">
+    <div class="top-bar">
+      <div class="brand-mark">
+        
+        <span class="brand-name">PERUS.CA</span>
+      </div>
+      <div class="series-tag">Learn</div>
+    </div>
+    <div class="divider"></div>
+    <div class="main">
+      <div class="eyebrow">The Shift</div>
+      <h1 class="headline">The old way<br>vs. the <em>Perus</em> way.</h1>
+
+      <div class="comparison">
+        <div class="compare-row">
+          <div class="compare-card">
+            <div class="compare-label old">Traditional Real Estate</div>
+            <div class="compare-item">
+              <span class="compare-icon x">&#x2715;</span>
+              <span class="compare-text">Requires $100K+ to start</span>
+            </div>
+            <div class="compare-item">
+              <span class="compare-icon x">&#x2715;</span>
+              <span class="compare-text">Solo risk, solo reward</span>
+            </div>
+            <div class="compare-item">
+              <span class="compare-icon x">&#x2715;</span>
+              <span class="compare-text">Opaque processes</span>
+            </div>
+            <div class="compare-item">
+              <span class="compare-icon x">&#x2715;</span>
+              <span class="compare-text">Built for individuals with capital</span>
+            </div>
+          </div>
+          <div class="compare-card highlight">
+            <div class="compare-label new">The Perus Way</div>
+            <div class="compare-item">
+              <span class="compare-icon check">&#x2713;</span>
+              <span class="compare-text">Start with $500</span>
+            </div>
+            <div class="compare-item">
+              <span class="compare-icon check">&#x2713;</span>
+              <span class="compare-text">Shared risk, shared reward</span>
+            </div>
+            <div class="compare-item">
+              <span class="compare-icon check">&#x2713;</span>
+              <span class="compare-text">Full transparency on every dollar</span>
+            </div>
+            <div class="compare-item">
+              <span class="compare-icon check">&#x2713;</span>
+              <span class="compare-text">Built for communities with ambition</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pull-quote">
+        "The system was never designed for us.<br>So we built a new one."
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <span class="tagline">Invest with your peers.</span>
+      <span class="sc">@perus.now</span>
+    </div>
+  </div>
+</body>
+</html>

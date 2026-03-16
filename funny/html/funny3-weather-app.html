@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;font-family:'Inter',sans-serif;background:#F8F7FF;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse 40% 40% at 80% 10%, rgba(5,150,105,0.04) 0%, transparent 70%)}
+.grain{position:absolute;inset:0;opacity:0.02;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-size:128px 128px;pointer-events:none;z-index:1}
+.al{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#059669,#3B82F6,transparent 80%);z-index:10}
+.c{position:relative;z-index:5;width:100%;height:100%;display:flex;flex-direction:column;padding:64px 80px 56px}
+.tb{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.bn{font-weight:600;font-size:20px;color:#0F172A;letter-spacing:0.04em}
+.tag{font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#059669;padding:8px 16px;border:1px solid rgba(5,150,105,0.3);border-radius:100px}
+.dv{width:100%;height:1px;background:linear-gradient(90deg,rgba(15,23,42,0.06),transparent);margin-bottom:48px}
+.mn{flex:1;display:flex;flex-direction:column;justify-content:center}
+.bb{padding-top:40px;border-top:1px solid rgba(15,23,42,0.06);display:flex;align-items:center;justify-content:space-between}
+.tl{font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#6B7280}
+.sc{font-size:13px;font-weight:500;color:#0F172A}
+</style></head><body>
+<div class="bg"></div><div class="grain"></div><div class="al"></div>
+<div class="c">
+<div class="tb"><span class="bn">PERUS.CA</span><div class="tag">Forecast</div></div>
+<div class="dv"></div>
+<div class="mn"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+      <h1 style="font-family:'DM Serif Display',serif;font-size:52px;line-height:1.1;color:#0F172A;margin-bottom:32px;max-width:700px">Today's financial forecast:</h1>
+      <div style="padding:28px 36px;border-radius:16px;background:rgba(5,150,105,0.05);border:2px solid rgba(5,150,105,0.12);max-width:500px;margin-bottom:28px">
+        <p style="font-size:22px;font-weight:400;color:#059669;line-height:1.6">Cloudy with a strong chance of <strong>generational wealth.</strong></p>
+        <p style="font-size:16px;color:#6B7280;margin-top:12px">High: $500 minimum. Low: zero excuses.</p>
+      </div>
+      <p style="font-size:18px;font-weight:300;color:#374151;max-width:480px;line-height:1.7">Pack an umbrella if you want, but your investment doesn't care about the weather.</p>
+    </div></div>
+<div class="bb"><span class="tl">Invest with your peers.</span><span class="sc">@perus.now</span></div>
+</div></body></html>

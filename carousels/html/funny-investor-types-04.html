@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0F172A; --magenta: #D4006A; --blue: #3B82F6;
+    --lavender: #C4B5FD; --indigo: #1E1B4B; --off-white: #F8F7FF;
+    --mid-gray: #6B7280; --light-gray: #94A3B8;
+  }
+  body {
+    width: 1080px; height: 1350px; overflow: hidden;
+    font-family: 'Inter', sans-serif; background: var(--navy); position: relative;
+  }
+  .bg { position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 50% 40% at 50% 80%, rgba(212,0,106,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 20% 25%, rgba(59,130,246,0.06) 0%, transparent 70%);
+  }
+  .grain { position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 128px; pointer-events: none; z-index: 1;
+  }
+  .accent-top { position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--magenta), var(--blue), transparent 80%); z-index: 10; }
+  .c { position: relative; z-index: 5; width: 100%; height: 100%;
+    display: flex; flex-direction: column; padding: 64px 80px 56px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .brand { font-weight: 600; font-size: 20px; color: var(--off-white); }
+  .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--lavender); padding: 8px 16px; border: 1px solid rgba(196,181,253,0.3); border-radius: 100px; }
+  .div { width: 100%; height: 1px; margin-bottom: 48px;
+    background: linear-gradient(90deg, rgba(148,163,184,0.15), rgba(148,163,184,0.03)); }
+  .main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .eye { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--magenta); margin-bottom: 28px; display: flex; align-items: center; gap: 16px; }
+  .eye::before { content: ''; display: block; width: 32px; height: 2px; background: var(--magenta); }
+  .h1 { font-family: 'DM Serif Display', serif; font-size: 64px; font-weight: 400;
+    line-height: 1.0; color: var(--off-white); margin-bottom: 44px; }
+  .h1 em { font-style: italic;
+    background: linear-gradient(135deg, var(--magenta), var(--blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .h2 { font-family: 'DM Serif Display', serif; font-size: 48px; font-weight: 400;
+    line-height: 1.08; color: var(--off-white); margin-bottom: 28px; }
+  .h2 em { font-style: italic; color: var(--magenta); }
+  .p { font-size: 21px; font-weight: 300; line-height: 1.7; color: var(--light-gray); max-width: 700px; }
+  .desc { font-size: 20px; font-weight: 300; line-height: 1.7; color: var(--light-gray); max-width: 700px; }
+  .bot { display: flex; align-items: flex-end; justify-content: space-between;
+    padding-top: 40px; border-top: 1px solid rgba(148,163,184,0.08); }
+  .tl { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid-gray); }
+  .swipe { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+  .swipe::after { content: '→'; font-size: 16px; }
+  .pg { font-size: 12px; font-weight: 500; color: var(--mid-gray); letter-spacing: 0.1em; }
+
+  /* Big quote/punchline */
+  .punch { font-family: 'DM Serif Display', serif; font-size: 56px; font-weight: 400;
+    line-height: 1.1; color: var(--off-white); margin-bottom: 36px; }
+  .punch em { font-style: italic;
+    background: linear-gradient(135deg, var(--magenta), var(--blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .sub { font-size: 22px; font-weight: 300; line-height: 1.6; color: var(--light-gray); max-width: 700px; }
+
+  /* Chat bubbles */
+  .chat { display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px; }
+  .bubble { max-width: 75%; padding: 24px 28px; border-radius: 20px; font-size: 20px; line-height: 1.5; }
+  .bubble.them { background: rgba(30,27,75,0.5); border: 1px solid rgba(148,163,184,0.1);
+    color: var(--light-gray); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .bubble.us { background: rgba(212,0,106,0.12); border: 1px solid rgba(212,0,106,0.2);
+    color: var(--off-white); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .bubble .sender { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 8px; }
+  .bubble.them .sender { color: var(--mid-gray); }
+  .bubble.us .sender { color: var(--magenta); }
+
+  /* List with emoji-like markers */
+  .fun-list { display: flex; flex-direction: column; gap: 24px; }
+  .fun-item { display: flex; gap: 20px; align-items: flex-start; }
+  .fun-marker { font-size: 32px; line-height: 1; min-width: 40px; text-align: center; }
+  .fun-text { font-size: 20px; font-weight: 400; color: var(--off-white); line-height: 1.5; }
+  .fun-text span { font-weight: 300; color: var(--light-gray); display: block; margin-top: 4px; font-size: 17px; }
+
+  /* CTA */
+  .cta-box { background: linear-gradient(135deg, rgba(212,0,106,0.08), rgba(59,130,246,0.06));
+    border: 1px solid rgba(212,0,106,0.15); border-radius: 14px; padding: 44px; text-align: center; }
+  .cta-head { font-family: 'DM Serif Display', serif; font-size: 36px; font-style: italic;
+    color: var(--off-white); margin-bottom: 20px; line-height: 1.2; }
+  .cta-head span { color: var(--magenta); }
+  .cta-sub { font-size: 18px; font-weight: 300; color: var(--light-gray); margin-bottom: 28px; line-height: 1.6; }
+  .cta-btn { display: inline-block; padding: 16px 40px; border-radius: 100px; font-size: 14px;
+    font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--magenta); color: white; }
+
+  .callout { background: rgba(196,181,253,0.05); border: 1px solid rgba(196,181,253,0.12);
+    border-radius: 12px; padding: 28px 32px; text-align: center; margin-top: 32px; }
+  .callout-t { font-family: 'DM Serif Display', serif; font-size: 24px;
+    font-style: italic; color: var(--off-white); line-height: 1.4; }
+  .callout-t span { color: var(--magenta); }
+  
+  body { background: #1A1410; }
+  .bg { background: radial-gradient(ellipse 50% 40% at 60% 75%, rgba(212,0,106,0.1) 0%, transparent 70%), radial-gradient(ellipse 45% 40% at 30% 20%, rgba(59,130,246,0.08) 0%, transparent 70%); }
+  .accent-top { background: linear-gradient(90deg, #D4006A, #3B82F6, transparent 80%); }
+  .brand { color: #FFF5F0; }
+  .tag { color: var(--magenta); border-color: rgba(212,0,106,0.3); }
+  .div { background: linear-gradient(90deg, rgba(168,151,138,0.15), rgba(168,151,138,0.03)); }
+  .eye { color: var(--magenta); }
+  .eye::before { background: var(--magenta); }
+  .h1, .h2, .punch { color: #FFF5F0; }
+  .p, .desc, .sub { color: #A8978A; }
+  .fun-text { color: #FFF5F0; }
+  .fun-text span { color: #A8978A; }
+  .fun-marker { color: #FFF5F0; }
+  .bubble-text, .card-title { color: #FFF5F0; }
+  .card-desc, .bubble .sender { color: #A8978A; }
+  .tl { color: #A8978A; }
+  .bot { border-top-color: rgba(168,151,138,0.08); }
+  .pg { color: #A8978A; }
+  
+</style></head>
+<body>
+  <div class="bg"></div><div class="grain"></div><div class="accent-top"></div>
+  <div class="c">
+    <div class="top"><span class="brand">PERUS.CA</span><div class="tag">Just For Fun</div></div>
+    <div class="div"></div>
+    <div class="main">
+      <div class="eye">The Silent Builder</div>
+      <div class="punch">The<br><em>Silent Builder.</em></div><p class="sub">Invested $500, set up auto-reinvest, and hasn't logged in since. Will surface in 3 years with a portfolio that makes The Spreadsheet cry. The most dangerous investor type. Quiet wealth energy.</p>
+    </div>
+    <div class="bot">
+      <span class="tl">Invest with your peers.</span>
+      <span class="swipe">Swipe</span>
+    </div>
+  </div>
+</body></html>

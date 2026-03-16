@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<title>Perus — Babe ❤️</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1080px; height: 1350px; overflow: hidden;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #0F172A; color: #FFFFFF; position: relative;
+  }
+  .grain {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 128px;
+    pointer-events: none; z-index: 1;
+  }
+  .glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(212,0,106,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 1;
+  }
+  .top-bar {
+    position: relative; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 40px 16px;
+  }
+  .top-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px; color: #FFFFFF; letter-spacing: 0.5px;
+  }
+  .top-logo span { color: #D4006A; }
+  .top-tag {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    font-weight: 500; letter-spacing: 0.03em;
+  }
+
+  /* Phone frame */
+  .phone-wrap {
+    position: relative; z-index: 10;
+    display: flex; justify-content: center;
+    padding: 12px 40px 0;
+  }
+  .phone {
+    width: 540px;
+    height: 1020px;
+    background: #FFFFFF;
+    border-radius: 48px;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.5), 0 0 0 3px rgba(255,255,255,0.08);
+    display: flex; flex-direction: column;
+  }
+
+  /* Phone status bar */
+  .phone-status {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 32px 8px;
+    font-size: 15px; font-weight: 600; color: #1C1C1E;
+  }
+  .phone-status-icons {
+    display: flex; gap: 6px; align-items: center;
+  }
+
+  /* Contact header */
+  .contact-bar {
+    display: flex; align-items: center; padding: 6px 20px 12px;
+    border-bottom: 0.5px solid #E5E5EA;
+  }
+  .contact-back {
+    font-size: 20px; color: #007AFF; margin-right: 6px; font-weight: 300;
+  }
+  .contact-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: #C7C7CC;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 600; color: #FFFFFF; margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .contact-info {
+    flex: 1;
+  }
+  .contact-name {
+    font-size: 18px; font-weight: 700; color: #000000; line-height: 1.2;
+  }
+  .contact-sub {
+    font-size: 12px; color: #8E8E93; font-weight: 400;
+  }
+  .contact-actions {
+    display: flex; gap: 16px; color: #007AFF; font-size: 22px;
+  }
+
+  /* Messages area */
+  .messages {
+    flex: 1; padding: 16px 16px;
+    overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+
+  /* Input bar */
+  .input-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px 28px;
+    border-top: 0.5px solid #E5E5EA;
+  }
+  .input-plus {
+    width: 34px; height: 34px; border-radius: 50%; background: #007AFF;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 22px; font-weight: 300; flex-shrink: 0;
+  }
+  .input-field {
+    flex: 1; height: 38px; border-radius: 20px;
+    border: 1px solid #C7C7CC;
+    background: transparent;
+    padding: 0 16px; font-size: 16px; color: #8E8E93;
+    display: flex; align-items: center;
+  }
+
+  /* Bottom CTA area */
+  .cta-area {
+    position: relative; z-index: 10;
+    padding: 28px 40px 32px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+  }
+  .cta-tagline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px; color: #FFFFFF; margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .cta-url {
+    font-size: 16px; color: #D4006A; font-weight: 700;
+    letter-spacing: 0.05em; margin-bottom: 6px;
+  }
+  .cta-handle {
+    font-size: 13px; color: rgba(255,255,255,0.4); font-weight: 500;
+  }
+</style></head><body>
+  <div class="glow"></div><div class="grain"></div>
+
+  <div class="top-bar">
+    <div class="top-logo">PERUS<span>.</span>CA</div>
+    <div class="top-tag">The good kind of charge.</div>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-status">
+        <span>9:41</span>
+        <div class="phone-status-icons">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="4" width="3" height="8" rx="1" fill="#1C1C1E"/><rect x="5" y="2" width="3" height="10" rx="1" fill="#1C1C1E"/><rect x="10" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1C1C1E" opacity="0.3"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 2.4C10.6 2.4 12.9 3.5 14.5 5.3L16 3.7C14 1.4 11.2 0 8 0C4.8 0 2 1.4 0 3.7L1.5 5.3C3.1 3.5 5.4 2.4 8 2.4Z" fill="#1C1C1E" opacity="0.3"/><path d="M8 5.6C9.8 5.6 11.4 6.3 12.6 7.5L14.1 5.9C12.5 4.3 10.4 3.4 8 3.4C5.6 3.4 3.5 4.3 1.9 5.9L3.4 7.5C4.6 6.3 6.2 5.6 8 5.6Z" fill="#1C1C1E" opacity="0.6"/><path d="M8 8.8C9 8.8 9.9 9.2 10.6 9.9L12.1 8.3C11 7.2 9.6 6.6 8 6.6C6.4 6.6 5 7.2 3.9 8.3L5.4 9.9C6.1 9.2 7 8.8 8 8.8Z" fill="#1C1C1E"/><circle cx="8" cy="11" r="1" fill="#1C1C1E"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x="0" y="1" width="22" height="11" rx="2.5" stroke="#1C1C1E" stroke-width="1"/><rect x="1.5" y="2.5" width="17" height="8" rx="1.5" fill="#1C1C1E"/><path d="M24 5v3a2 2 0 000-3z" fill="#1C1C1E" opacity="0.4"/></svg>
+        </div>
+      </div>
+
+      <div class="contact-bar">
+        <div class="contact-back">&lsaquo;</div>
+        <div class="contact-avatar" style="background:#D4006A;">B</div>
+        <div class="contact-info">
+          <div class="contact-name">Babe ❤️</div>
+          
+        </div>
+        <div class="contact-actions">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#007AFF"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#007AFF"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+        </div>
+      </div>
+
+      <div class="messages">
+        <div style="text-align:center;font-size:13px;color:#8E8E93;margin:16px 0 12px;font-family:'Inter',sans-serif;font-weight:500;">Today 9:18 PM</div><div style="display:flex;justify-content:flex-start;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 20px 4px;background:#E9E9EB;color:#1C1C1E;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">We need to talk about the $500 charge on the credit card</div></div><div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 4px 20px;background:#D4006A;color:#FFFFFF;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">Oh that</div></div><div style="display:flex;justify-content:flex-start;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 20px 4px;background:#E9E9EB;color:#1C1C1E;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">Yes. That.</div></div><div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 4px 20px;background:#D4006A;color:#FFFFFF;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">I invested it</div></div><div style="display:flex;justify-content:flex-start;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 20px 4px;background:#E9E9EB;color:#1C1C1E;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">In WHAT</div></div><div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 4px 20px;background:#D4006A;color:#FFFFFF;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">Canadian real estate</div></div><div style="display:flex;justify-content:flex-start;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 20px 4px;background:#E9E9EB;color:#1C1C1E;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">With FIVE HUNDRED DOLLARS?</div></div><div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 4px 20px;background:#D4006A;color:#FFFFFF;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">Through Perus. We co-own property now babe</div></div><div style="display:flex;justify-content:flex-start;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 20px 4px;background:#E9E9EB;color:#1C1C1E;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">...</div></div><div style="display:flex;justify-content:flex-start;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 20px 4px;background:#E9E9EB;color:#1C1C1E;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">We?</div></div><div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 4px 20px;background:#D4006A;color:#FFFFFF;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">Yeah. We're property owners. Technically landlords.</div></div><div style="display:flex;justify-content:flex-start;margin-bottom:4px;"><div style="max-width:78%;padding:14px 18px;border-radius:20px 20px 20px 4px;background:#E9E9EB;color:#1C1C1E;font-size:20px;line-height:1.45;font-family:'Inter',sans-serif;font-weight:400;word-wrap:break-word;">Ok I'm listening</div></div><div style="text-align:right;font-size:12px;color:#007AFF;margin-bottom:6px;font-family:'Inter',sans-serif;font-weight:500;">Read 9:22 PM</div>
+      </div>
+
+      <div class="input-bar">
+        <div class="input-plus">+</div>
+        <div class="input-field">iMessage</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-area">
+    <div class="cta-tagline">Invest with your peers.</div>
+    <div class="cta-url">perus.ca &mdash; Sign Up Now</div>
+    <div class="cta-handle">@perus.now</div>
+  </div>
+
+</body></html>

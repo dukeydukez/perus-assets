@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<title>Perus — Normalize</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1350px; overflow: hidden; font-family: 'Inter', sans-serif;
+    background: #0F172A; position: relative; }
+  .bg { position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 55% 50% at 50% 50%, rgba(212,0,106,0.1) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 70% 75%, rgba(59,130,246,0.06) 0%, transparent 70%); }
+  .grain { position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 128px; pointer-events: none; z-index: 1; }
+  .accent { position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #D4006A, #3B82F6, transparent 80%); z-index: 10; }
+  .c { position: relative; z-index: 5; width: 100%; height: 100%;
+    display: flex; flex-direction: column; padding: 64px 80px 56px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .brand { font-weight: 600; font-size: 20px; color: #F8F7FF; }
+  .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #3B82F6; padding: 8px 16px; border: 1px solid rgba(59,130,246,0.3); border-radius: 100px; }
+  .divider { width: 100%; height: 1px; margin-bottom: 24px;
+    background: linear-gradient(90deg, rgba(148,163,184,0.15), rgba(148,163,184,0.03)); }
+  .main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+  .normalize-label { font-size: 16px; font-weight: 600; letter-spacing: 0.25em;
+    text-transform: uppercase; color: #3B82F6; margin-bottom: 28px; }
+  .normalize-big {
+    font-family: 'Inter', sans-serif; font-weight: 900; font-size: 80px;
+    text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.92;
+    text-align: center; color: #F8F7FF;
+  }
+  .normalize-big .age {
+    background: linear-gradient(135deg, #D4006A, #3B82F6);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .unnormalize { display: flex; flex-direction: column; gap: 12px; margin-top: 48px;
+    max-width: 600px; width: 100%; }
+  .un-item { display: flex; gap: 16px; align-items: center; padding: 16px 24px;
+    border-radius: 10px; background: rgba(148,163,184,0.04);
+    border: 1px solid rgba(148,163,184,0.06); }
+  .un-x { font-size: 18px; color: #ff6b6b; font-weight: 700; flex-shrink: 0; }
+  .un-check { font-size: 18px; color: #4ade80; font-weight: 700; flex-shrink: 0; }
+  .un-text { font-size: 18px; font-weight: 400; color: #94A3B8; }
+  .un-text.bright { color: #F8F7FF; }
+
+  .bottom-cta { text-align: center; margin-top: 44px; }
+  .bottom-cta-text { font-family: 'DM Serif Display', serif; font-size: 28px;
+    font-style: italic; color: #F8F7FF; margin-bottom: 24px; line-height: 1.3; }
+  .bottom-cta-text span { color: #D4006A; }
+  .cta-btn { display: inline-block; padding: 18px 44px; border-radius: 100px;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    background: #D4006A; color: white; }
+  .bot { display: flex; align-items: flex-end; justify-content: space-between;
+    padding-top: 40px; border-top: 1px solid rgba(148,163,184,0.08); }
+  .tl { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; }
+</style></head><body>
+  <div class="bg"></div><div class="grain"></div><div class="accent"></div>
+  <div class="c">
+    <div class="top">
+      <span class="brand">PERUS.CA</span>
+      <div class="tag">Hot Take</div>
+    </div>
+    <div class="divider"></div>
+    <div class="main">
+      <div class="normalize-label">Normalize</div>
+      <div class="normalize-big">OWNING<br>PROPERTY<br>IN YOUR <span class="age">20s.</span></div>
+      <div class="unnormalize">
+        <div class="un-item"><span class="un-x">&#x2716;</span><div class="un-text">Waiting until you're 45 to start investing</div></div>
+        <div class="un-item"><span class="un-x">&#x2716;</span><div class="un-text">Thinking you need $100K to own real estate</div></div>
+        <div class="un-item"><span class="un-x">&#x2716;</span><div class="un-text">Letting your savings rot in a 0.5% account</div></div>
+        <div class="un-item"><span class="un-check">&#x2714;</span><div class="un-text bright">Starting with $500 on Perus and building from there</div></div>
+      </div>
+      <div class="bottom-cta">
+        <div class="bottom-cta-text">Your future self will <span>thank you.</span></div>
+        <div class="cta-btn">Sign Up Now</div>
+      </div>
+    </div>
+    <div class="bot"><span class="tl">perus.ca</span></div>
+  </div>
+</body></html>

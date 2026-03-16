@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<title>Perus — perus@terminal — runtime error</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1350px; overflow: hidden;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    background: #0D1117; color: #E6EDF3; position: relative; }
+  .scanlines { position: absolute; inset: 0; pointer-events: none; z-index: 20;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); }
+  .grain { position: absolute; inset: 0; opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 128px; pointer-events: none; z-index: 1; }
+  .glow { position: absolute; inset: 0;
+    background: radial-gradient(ellipse 50% 40% at 50% 50%, rgba(77,208,145,0.06) 0%, transparent 70%); }
+
+  /* Terminal window chrome */
+  .term { position: relative; z-index: 5; width: 100%; height: 100%;
+    display: flex; flex-direction: column; }
+  .term-bar { display: flex; align-items: center; gap: 10px;
+    padding: 18px 28px; background: #161B22; border-bottom: 1px solid #21262D; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; }
+  .dot.r { background: #FF5F57; }
+  .dot.y { background: #FEBC2E; }
+  .dot.g { background: #28C840; }
+  .term-title { flex: 1; text-align: center; font-size: 13px; font-weight: 500;
+    color: #484F58; letter-spacing: 0.05em; }
+
+  .term-body { flex: 1; padding: 40px 48px; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center; }
+
+  /* Syntax colours */
+  .green { color: #4DD890; }
+  .blue { color: #79C0FF; }
+  .purple { color: #D2A8FF; }
+  .orange { color: #FFA657; }
+  .red { color: #FF7B72; }
+  .yellow { color: #E3B341; }
+  .gray { color: #484F58; }
+  .white { color: #E6EDF3; }
+  .pink { color: #FF79C6; }
+  .cyan { color: #56D4DD; }
+  .dim { color: #30363D; }
+  .magenta { color: #D4006A; }
+
+  .comment { color: #484F58; font-style: italic; }
+  .keyword { color: #FF79C6; font-weight: 600; }
+  .string { color: #4DD890; }
+  .number { color: #79C0FF; }
+  .func { color: #D2A8FF; }
+  .type { color: #FFA657; }
+  .var { color: #E6EDF3; }
+
+  .line { display: flex; gap: 0; margin-bottom: 6px; font-size: 17px; line-height: 1.65; }
+  .line-num { width: 48px; text-align: right; padding-right: 20px; color: #30363D;
+    user-select: none; flex-shrink: 0; }
+  .line-code { flex: 1; }
+
+  .prompt-line { display: flex; align-items: center; gap: 12px; font-size: 18px; margin-bottom: 8px; }
+  .prompt-symbol { color: #4DD890; font-weight: 700; }
+  .prompt-path { color: #79C0FF; }
+  .prompt-cmd { color: #E6EDF3; }
+
+  .output { font-size: 16px; line-height: 1.7; color: #8B949E; margin-bottom: 8px; }
+  .output.success { color: #4DD890; }
+  .output.error { color: #FF7B72; }
+  .output.warn { color: #E3B341; }
+
+  .cursor { display: inline-block; width: 10px; height: 20px; background: #4DD890;
+    animation: blink 1s step-end infinite; vertical-align: middle; margin-left: 4px; }
+
+  /* Bottom bar */
+  .term-footer { display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 28px; background: #161B22; border-top: 1px solid #21262D; }
+  .footer-left { font-size: 12px; color: #484F58; }
+  .footer-left span { color: #4DD890; }
+  .footer-right { font-size: 12px; color: #484F58; letter-spacing: 0.05em; }
+
+  /* Big ASCII / display text */
+  .ascii-block { font-size: 14px; line-height: 1.2; color: #4DD890; margin: 20px 0;
+    white-space: pre; }
+
+  .big-code { font-size: 48px; font-weight: 700; color: #E6EDF3; line-height: 1.2; margin: 16px 0; }
+  .big-code .kw { color: #FF79C6; }
+  .big-code .str { color: #4DD890; }
+  .big-code .fn { color: #D2A8FF; }
+  .big-code .num { color: #79C0FF; }
+  .big-code .cm { color: #484F58; font-weight: 400; }
+
+  /* Card style for terminal */
+  .t-card { border: 1px solid #21262D; border-radius: 8px; padding: 24px;
+    background: rgba(22,27,34,0.6); margin: 12px 0; }
+  .t-card-title { font-size: 14px; font-weight: 600; color: #E6EDF3; margin-bottom: 8px; }
+  .t-card-body { font-size: 14px; color: #8B949E; line-height: 1.6; }
+
+  .divider { border: none; border-top: 1px solid #21262D; margin: 20px 0; }
+
+  .cta-block { margin-top: 24px; padding: 24px; border: 1px dashed #4DD890;
+    border-radius: 8px; text-align: center; }
+  .cta-text { font-size: 16px; color: #4DD890; font-weight: 600; margin-bottom: 8px; }
+  .cta-url { font-size: 14px; color: #79C0FF; }
+</style></head><body>
+  <div class="glow"></div><div class="grain"></div><div class="scanlines"></div>
+  <div class="term">
+    <div class="term-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <div class="term-title">perus@terminal — runtime error</div>
+    </div>
+    <div class="term-body">
+    <div style="margin-bottom:28px;">
+      <div style="font-size:13px;color:#484F58;margin-bottom:12px;">perus/life/finances.js:27:4</div>
+      <div style="font-size:44px;font-weight:700;color:#FF7B72;line-height:1.15;margin-bottom:16px;">
+        Unhandled<br>RejectionError:
+      </div>
+      <div style="font-size:28px;color:#E6EDF3;line-height:1.4;font-weight:500;">
+        "I'll start investing <span style="color:#FF7B72;">tomorrow</span>"
+      </div>
+    </div>
+    <div class="output" style="font-size:15px;">
+Stack trace:<br>
+  at <span class="func">Procrastination</span>.run (<span class="blue">excuses.js:1</span>)<br>
+  at <span class="func">FearOfMissing</span>.out (<span class="blue">fomo.js:404</span>)<br>
+  at <span class="func">SavingsAccount</span>.yield (<span class="blue">sad.js:0.5</span>)<br>
+  at <span class="func">Landlord</span>.collectRent (<span class="blue">every-month.js:∞</span>)<br>
+  at <span class="func">Future</span>.regret (<span class="blue">2036.js:1</span>)
+    </div>
+    <hr class="divider">
+    <div style="font-size:18px;color:#4DD890;font-weight:600;margin-bottom:12px;">Suggested fix:</div>
+    <div class="output" style="font-size:16px;">
+<span class="green">1.</span> Open perus.ca<br>
+<span class="green">2.</span> Invest $500<br>
+<span class="green">3.</span> Own Canadian real estate<br>
+<span class="green">4.</span> Never see this error again
+    </div>
+    <div class="cta-block">
+      <div class="cta-text">try { perus.ca } catch { regret }</div>
+      <div class="cta-url">Fix the bug in your finances.</div>
+    </div>
+  </div>
+    <div class="term-footer">
+      <div class="footer-left"><span>●</span> perus.ca</div>
+      <div class="footer-right">Invest with your peers.</div>
+    </div>
+  </div>
+</body></html>

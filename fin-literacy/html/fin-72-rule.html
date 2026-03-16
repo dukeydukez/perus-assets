@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>The Rule of 72 — Perus Financial Literacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1350px; overflow: hidden; font-family: 'Inter', sans-serif; background: #F8F7FF; position: relative; }
+  .bg-gradient { position: absolute; inset: 0; background: radial-gradient(ellipse 50% 40% at 80% 90%, rgba(212,0,106,0.04) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 10%, rgba(59,130,246,0.03) 0%, transparent 70%); }
+  .grain { position: absolute; inset: 0; opacity: 0.015; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 128px; pointer-events: none; z-index: 1; }
+  .accent-line-top { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #3B82F6, #D4006A, transparent 80%); z-index: 10; }
+  .content { position: relative; z-index: 5; width: 100%; height: 100%; display: flex; flex-direction: column; padding: 64px 80px 56px; }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .brand-mark { display: flex; align-items: center; gap: 14px; }
+  .brand-name { font-weight: 600; font-size: 20px; color: #0F172A; }
+  .series-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #D4006A; padding: 8px 16px; border: 1px solid rgba(212,0,106,0.3); border-radius: 100px; }
+  .divider { width: 100%; height: 1px; margin-bottom: 48px; background: linear-gradient(90deg, rgba(15,23,42,0.1), rgba(15,23,42,0.02)); }
+  .main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #D4006A; margin-bottom: 28px; display: flex; align-items: center; gap: 16px; }
+  .eyebrow::before { content: ''; display: block; width: 32px; height: 2px; background: #D4006A; }
+  .headline { font-family: 'DM Serif Display', serif; font-size: 58px; font-weight: 400; line-height: 1.0; color: #0F172A; margin-bottom: 48px; }
+  .headline em { font-style: italic; background: linear-gradient(135deg, #D4006A, #3B82F6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .bottom-bar { display: flex; align-items: flex-end; justify-content: space-between; padding-top: 40px; border-top: 1px solid rgba(15,23,42,0.08); }
+  .tagline { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; }
+
+  /* Custom styles */
+  .formula-block { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 44px; padding: 36px 48px; background: #EFF6FF; border: 1px solid rgba(59,130,246,0.15); border-radius: 20px; position: relative; }
+  .formula-block::before { content: ''; position: absolute; inset: -1px; border-radius: 20px; background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(212,0,106,0.15)); z-index: -1; padding: 1px; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .formula-num { font-family: 'DM Serif Display', serif; font-size: 72px; color: #0F172A; line-height: 1; }
+  .formula-op { font-size: 36px; color: #6B7280; font-weight: 300; }
+  .formula-label { font-size: 16px; font-weight: 500; color: #6B7280; text-align: center; line-height: 1.4; }
+  .formula-label strong { display: block; font-family: 'DM Serif Display', serif; font-size: 28px; font-weight: 400; color: #C4B5FD; }
+  .formula-eq { font-size: 36px; color: #6B7280; font-weight: 300; }
+  .formula-result { font-size: 16px; font-weight: 500; color: #6B7280; text-align: center; line-height: 1.4; }
+  .formula-result strong { display: block; font-family: 'DM Serif Display', serif; font-size: 28px; font-weight: 400; color: #3B82F6; }
+
+  .examples-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+  .example-card { padding: 28px 32px; border-radius: 16px; background: rgba(148,163,184,0.04); border: 1px solid #E5E7EB; transition: all 0.2s; }
+  .example-card.highlight { background: #EFF6FF; border-color: rgba(59,130,246,0.25); box-shadow: 0 0 40px rgba(59,130,246,0.08); }
+  .example-rate { font-size: 14px; font-weight: 500; color: #6B7280; margin-bottom: 8px; }
+  .example-rate span { color: #D4006A; font-weight: 600; }
+  .example-years { font-family: 'DM Serif Display', serif; font-size: 44px; color: #0F172A; line-height: 1; margin-bottom: 4px; }
+  .example-card.highlight .example-years { background: linear-gradient(135deg, #3B82F6, #C4B5FD); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .example-unit { font-size: 13px; font-weight: 500; color: #6B7280; }
+  .sweet-spot { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #3B82F6; background: rgba(59,130,246,0.12); padding: 4px 10px; border-radius: 100px; margin-top: 10px; }
+
+  .callout { font-family: 'DM Serif Display', serif; font-size: 22px; font-style: italic; color: #C4B5FD; padding-left: 24px; border-left: 3px solid rgba(196,181,253,0.3); line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="grain"></div>
+  <div class="accent-line-top"></div>
+  <div class="content">
+    <div class="top-bar">
+      <div class="brand-mark">
+        <span class="brand-name">PERUS.CA</span>
+      </div>
+      <div class="series-tag">Financial Literacy</div>
+    </div>
+    <div class="divider"></div>
+    <div class="main">
+      <div class="eyebrow">Math Shortcut</div>
+      <h1 class="headline">The rule of <em>72.</em></h1>
+
+      <div class="formula-block">
+        <div style="text-align: center;">
+          <div class="formula-num">72</div>
+        </div>
+        <div class="formula-op">&divide;</div>
+        <div class="formula-label">
+          <strong>Return %</strong>
+          Annual rate of return
+        </div>
+        <div class="formula-eq">=</div>
+        <div class="formula-result">
+          <strong>Years</strong>
+          to double your money
+        </div>
+      </div>
+
+      <div class="examples-grid">
+        <div class="example-card">
+          <div class="example-rate">At <span>4%</span> return</div>
+          <div class="example-years">18</div>
+          <div class="example-unit">years to double</div>
+        </div>
+        <div class="example-card highlight">
+          <div class="example-rate">At <span>6%</span> return</div>
+          <div class="example-years">12</div>
+          <div class="example-unit">years to double</div>
+          <div class="sweet-spot">Real estate sweet spot</div>
+        </div>
+        <div class="example-card highlight">
+          <div class="example-rate">At <span>8%</span> return</div>
+          <div class="example-years">9</div>
+          <div class="example-unit">years to double</div>
+          <div class="sweet-spot">Real estate sweet spot</div>
+        </div>
+        <div class="example-card">
+          <div class="example-rate">At <span>10%</span> return</div>
+          <div class="example-years">7.2</div>
+          <div class="example-unit">years to double</div>
+        </div>
+      </div>
+
+      <div class="callout">"The higher the return, the faster your money doubles."</div>
+    </div>
+    <div class="bottom-bar">
+      <span class="tagline">Invest with your peers.</span>
+    </div>
+  </div>
+</body>
+</html>

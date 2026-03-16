@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<title>Perus — It's Giving</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1350px; overflow: hidden; font-family: 'Inter', sans-serif;
+    background: #0F172A; position: relative; }
+  .bg { position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 55% 50% at 50% 50%, rgba(212,0,106,0.16) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 75% 75%, rgba(196,181,253,0.08) 0%, transparent 70%); }
+  .grain { position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 128px; pointer-events: none; z-index: 1; }
+  .accent { position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #D4006A, #C4B5FD, transparent 80%); z-index: 10; }
+  .c { position: relative; z-index: 5; width: 100%; height: 100%;
+    display: flex; flex-direction: column; padding: 64px 80px 56px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .brand { font-weight: 600; font-size: 20px; color: #F8F7FF; }
+  .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #D4006A; padding: 8px 16px; border: 1px solid rgba(212,0,106,0.3); border-radius: 100px; }
+  .divider { width: 100%; height: 1px; margin-bottom: 24px;
+    background: linear-gradient(90deg, rgba(148,163,184,0.15), rgba(148,163,184,0.03)); }
+  .main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+  .giving-pre { font-size: 24px; font-weight: 300; text-transform: uppercase; letter-spacing: 0.2em;
+    color: #94A3B8; margin-bottom: 12px; }
+  .giving-main {
+    font-family: 'DM Serif Display', serif; font-size: 128px; font-weight: 400;
+    font-style: italic; line-height: 0.95; text-align: center;
+    background: linear-gradient(135deg, #D4006A, #C4B5FD);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .giving-dots { font-size: 56px; color: rgba(248,247,255,0.15); letter-spacing: 0.3em;
+    margin-bottom: 8px; text-align: center; }
+
+  .vibe-list { display: flex; flex-direction: column; gap: 16px; margin-top: 48px;
+    max-width: 600px; width: 100%; }
+  .vibe { display: flex; align-items: center; gap: 16px; padding: 18px 28px;
+    border-radius: 12px; border: 1px solid rgba(148,163,184,0.06);
+    background: rgba(30,27,75,0.2); }
+  .vibe-check { font-size: 22px; }
+  .vibe-text { font-size: 20px; font-weight: 400; color: #F8F7FF; }
+  .vibe-text .sm { font-size: 16px; color: #94A3B8; font-weight: 300; }
+
+  .closer { margin-top: 44px; text-align: center; }
+  .closer-text { font-family: 'DM Serif Display', serif; font-size: 28px;
+    font-style: italic; color: #F8F7FF; margin-bottom: 24px; }
+  .closer-text span { color: #D4006A; }
+  .cta-btn { display: inline-block; padding: 18px 44px; border-radius: 100px;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    background: #D4006A; color: white; }
+  .bot { display: flex; align-items: flex-end; justify-content: space-between;
+    padding-top: 40px; border-top: 1px solid rgba(148,163,184,0.08); }
+  .tl { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; }
+</style></head><body>
+  <div class="bg"></div><div class="grain"></div><div class="accent"></div>
+  <div class="c">
+    <div class="top">
+      <span class="brand">PERUS.CA</span>
+      <div class="tag">Vibe Check</div>
+    </div>
+    <div class="divider"></div>
+    <div class="main">
+      <div class="giving-pre">perus is giving...</div>
+      <div class="giving-dots">...</div>
+      <div class="giving-main">equity.</div>
+      <div class="vibe-list">
+        <div class="vibe"><div class="vibe-check">&#x2714;&#xFE0F;</div><div class="vibe-text">Quarterly distributions <span class="sm">(not vibes)</span></div></div>
+        <div class="vibe"><div class="vibe-check">&#x2714;&#xFE0F;</div><div class="vibe-text">Real property ownership <span class="sm">(not NFTs)</span></div></div>
+        <div class="vibe"><div class="vibe-check">&#x2714;&#xFE0F;</div><div class="vibe-text">$500 entry <span class="sm">(not trust fund required)</span></div></div>
+        <div class="vibe"><div class="vibe-check">&#x2714;&#xFE0F;</div><div class="vibe-text">Canadian buildings <span class="sm">(not crypto promises)</span></div></div>
+      </div>
+      <div class="closer">
+        <div class="closer-text">Main character energy, <span>but make it financial.</span></div>
+        <div class="cta-btn">Sign Up Now</div>
+      </div>
+    </div>
+    <div class="bot"><span class="tl">perus.ca</span></div>
+  </div>
+</body></html>

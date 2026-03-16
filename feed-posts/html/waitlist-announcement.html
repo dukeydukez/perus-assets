@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>Perus — Waitlist Announcement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0F172A;
+    --navy-light: #1A2540;
+    --magenta: #D4006A;
+    --blue: #3B82F6;
+    --lavender: #C4B5FD;
+    --indigo: #1E1B4B;
+    --off-white: #F8F7FF;
+    --mid-gray: #6B7280;
+    --light-gray: #94A3B8;
+  }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    position: relative;
+  }
+
+  /* === BACKGROUND ATMOSPHERE === */
+  .bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 15% 85%, rgba(212, 0, 106, 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 85% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 80% at 50% 50%, rgba(30, 27, 75, 0.4) 0%, transparent 100%);
+  }
+
+  /* === GRAIN TEXTURE === */
+  .grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/20svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 128px 128px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* === CHAIN LINK GEOMETRIC MOTIF === */
+  .chain-motif {
+    position: absolute;
+    top: -60px;
+    right: -80px;
+    width: 520px;
+    height: 520px;
+    opacity: 0.06;
+    z-index: 0;
+  }
+
+  .chain-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid;
+  }
+
+  .chain-ring-1 {
+    width: 320px;
+    height: 320px;
+    top: 40px;
+    left: 40px;
+    border-color: var(--magenta);
+    transform: rotate(-15deg);
+  }
+
+  .chain-ring-2 {
+    width: 320px;
+    height: 320px;
+    top: 100px;
+    left: 120px;
+    border-color: var(--blue);
+    transform: rotate(15deg);
+  }
+
+  .chain-ring-3 {
+    width: 200px;
+    height: 200px;
+    top: 100px;
+    left: 100px;
+    border-color: var(--lavender);
+    opacity: 0.5;
+  }
+
+  /* === BOTTOM LEFT CHAIN MOTIF === */
+  .chain-motif-bl {
+    position: absolute;
+    bottom: -100px;
+    left: -120px;
+    width: 400px;
+    height: 400px;
+    opacity: 0.04;
+    z-index: 0;
+  }
+
+  .chain-motif-bl .chain-ring-1 {
+    width: 240px;
+    height: 240px;
+    top: 30px;
+    left: 30px;
+    transform: rotate(25deg);
+  }
+
+  .chain-motif-bl .chain-ring-2 {
+    width: 240px;
+    height: 240px;
+    top: 90px;
+    left: 100px;
+    transform: rotate(-10deg);
+  }
+
+  /* === ACCENT LINES === */
+  .accent-line-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--magenta), var(--blue), transparent 80%);
+    z-index: 10;
+  }
+
+  .accent-line-side {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 280px;
+    background: linear-gradient(180deg, var(--magenta), transparent);
+    z-index: 10;
+  }
+
+  /* === CONTENT === */
+  .content {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 72px 80px 64px;
+  }
+
+  /* === TOP BAR === */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .chain-icon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .chain-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .brand-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    color: var(--off-white);
+  }
+
+  .pre-launch-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--magenta);
+    padding: 8px 16px;
+    border: 1px solid rgba(212, 0, 106, 0.3);
+    border-radius: 100px;
+  }
+
+  /* === DIVIDER === */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(148, 163, 184, 0.2), rgba(148, 163, 184, 0.05));
+    margin-bottom: 60px;
+  }
+
+  /* === MAIN CONTENT === */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--magenta);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--magenta);
+  }
+
+  .headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 82px;
+    font-weight: 400;
+    line-height: 0.95;
+    color: var(--off-white);
+    margin-bottom: 40px;
+    max-width: 780px;
+  }
+
+  .headline em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--magenta), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .body-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--light-gray);
+    max-width: 560px;
+    margin-bottom: 52px;
+  }
+
+  /* === CTA === */
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--magenta);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 18px 36px;
+    border-radius: 8px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-button::after {
+    content: '→';
+    font-size: 18px;
+    margin-left: 4px;
+  }
+
+  .cta-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 100%);
+  }
+
+  .cta-url {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--mid-gray);
+    letter-spacing: 0.01em;
+  }
+
+  .cta-url span {
+    color: var(--blue);
+  }
+
+  /* === BOTTOM BAR === */
+  .bottom-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-top: 48px;
+    border-top: 1px solid rgba(148, 163, 184, 0.08);
+  }
+
+  .tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+
+  .social {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mid-gray);
+    letter-spacing: 0.01em;
+  }
+
+  .social span {
+    color: var(--off-white);
+  }
+
+  /* === DECORATIVE DOT GRID === */
+  .dot-grid {
+    position: absolute;
+    bottom: 180px;
+    right: 80px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    opacity: 0.08;
+    z-index: 2;
+  }
+
+  .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--lavender);
+  }
+</style>
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="bg-gradient"></div>
+  <div class="grain"></div>
+
+  <!-- Chain link geometric motifs -->
+  <div class="chain-motif">
+    <div class="chain-ring chain-ring-1"></div>
+    <div class="chain-ring chain-ring-2"></div>
+    <div class="chain-ring chain-ring-3"></div>
+  </div>
+  <div class="chain-motif-bl">
+    <div class="chain-ring chain-ring-1"></div>
+    <div class="chain-ring chain-ring-2"></div>
+  </div>
+
+  <!-- Accent lines -->
+  <div class="accent-line-top"></div>
+  <div class="accent-line-side"></div>
+
+  <!-- Dot grid decoration -->
+  <div class="dot-grid">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Top bar -->
+    <div class="top-bar">
+      <div class="brand-mark">
+        <span class="brand-name">PERUS.CA</span>
+      </div>
+      <div class="pre-launch-tag">Pre-Launch</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Main content -->
+    <div class="main">
+      <div class="eyebrow">Founding Members</div>
+
+      <h1 class="headline">The wait is<br>almost <em>over.</em></h1>
+
+      <p class="body-text">
+        Perus is building a new way to invest in real estate — together. Be among the first to access collective ownership starting at $500.
+      </p>
+
+      <div class="cta-row">
+        <a class="cta-button" href="#">Join the Waitlist</a>
+        <span class="cta-url"><span>perus.ca</span>/waitlist</span>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="bottom-bar">
+      <span class="tagline">Invest with your peers.</span>
+      <span class="social"><span>@perus.now</span></span>
+    </div>
+
+  </div>
+
+</body>
+</html>

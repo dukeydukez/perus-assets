@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<title>Perus — Funny Ad 2</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1350px; overflow: hidden; font-family: 'Inter', sans-serif;
+    background: #0E0B2E; position: relative; }
+  .bg { position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 55% 45% at 40% 55%, rgba(59,130,246,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 70% 30%, rgba(212,0,106,0.08) 0%, transparent 70%); }
+  .grain { position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 128px; pointer-events: none; z-index: 1; }
+  .accent { position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #3B82F6, #D4006A, transparent 80%); z-index: 10; }
+  .c { position: relative; z-index: 5; width: 100%; height: 100%;
+    display: flex; flex-direction: column; padding: 64px 80px 56px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .brand { font-weight: 600; font-size: 20px; color: #F8F7FF; }
+  .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #3B82F6; padding: 8px 16px; border: 1px solid rgba(59,130,246,0.3); border-radius: 100px; }
+  .divider { width: 100%; height: 1px; margin-bottom: 24px;
+    background: linear-gradient(90deg, rgba(148,163,184,0.15), rgba(148,163,184,0.03)); }
+  .main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+  .hero-block { text-align: center; }
+  .hero-sm {
+    font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 300;
+    text-transform: uppercase; letter-spacing: 0.2em; color: #94A3B8; margin-bottom: 16px;
+  }
+  .hero-big {
+    font-family: 'Inter', sans-serif; font-weight: 900; font-size: 104px;
+    text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.95; color: #F8F7FF;
+  }
+  .hero-big .em {
+    background: linear-gradient(135deg, #3B82F6, #C4B5FD);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-accent {
+    font-family: 'DM Serif Display', serif; font-size: 88px; font-style: italic;
+    color: #D4006A; line-height: 1.0; margin-top: -8px;
+  }
+
+  .sep { width: 80px; height: 3px; margin: 48px auto;
+    background: linear-gradient(90deg, #3B82F6, #D4006A); border-radius: 2px; }
+
+  .joke-list { display: flex; flex-direction: column; gap: 20px; max-width: 680px; width: 100%; }
+  .joke-item { display: flex; align-items: center; gap: 20px; padding: 20px 28px;
+    border-radius: 12px; background: rgba(30,27,75,0.35);
+    border: 1px solid rgba(148,163,184,0.06); }
+  .joke-icon { font-size: 28px; flex-shrink: 0; }
+  .joke-text { font-size: 19px; font-weight: 400; color: #F8F7FF; line-height: 1.4; }
+  .joke-text span { color: #94A3B8; font-weight: 300; }
+
+  .cta-row { display: flex; align-items: center; gap: 24px; margin-top: 44px; }
+  .cta-btn { display: inline-block; padding: 18px 44px; border-radius: 100px;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    background: linear-gradient(135deg, #3B82F6, #D4006A); color: white; }
+  .cta-url { font-size: 14px; font-weight: 500; letter-spacing: 0.1em; color: #3B82F6; }
+  .bot { display: flex; align-items: flex-end; justify-content: space-between;
+    padding-top: 40px; border-top: 1px solid rgba(148,163,184,0.08); }
+  .tl { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; }
+</style></head><body>
+  <div class="bg"></div><div class="grain"></div><div class="accent"></div>
+  <div class="c">
+    <div class="top">
+      <span class="brand">PERUS.CA</span>
+      <div class="tag">No Cap</div>
+    </div>
+    <div class="divider"></div>
+    <div class="main">
+      <div class="hero-block">
+        <div class="hero-sm">trust fund kids</div>
+        <div class="hero-big"><span class="em">HATE</span></div>
+        <div class="hero-accent">this one trick.</div>
+      </div>
+      <div class="sep"></div>
+      <div class="joke-list">
+        <div class="joke-item">
+          <div class="joke-icon">&#x1F3E0;</div>
+          <div class="joke-text">Regular people owning real estate <span>(the audacity)</span></div>
+        </div>
+        <div class="joke-item">
+          <div class="joke-icon">&#x1F4B0;</div>
+          <div class="joke-text">Starting with $500 <span>(not $500,000)</span></div>
+        </div>
+        <div class="joke-item">
+          <div class="joke-icon">&#x1F91D;</div>
+          <div class="joke-text">Building wealth collectively <span>(how dare we)</span></div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <div class="cta-btn">Sign Up Now</div>
+        <span class="cta-url">perus.ca</span>
+      </div>
+    </div>
+    <div class="bot">
+      <span class="tl">Invest with your peers.</span>
+    </div>
+  </div>
+</body></html>
